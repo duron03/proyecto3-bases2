@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="localhost.BikeStores DW"
+  DTS:DTSID="{8155EB82-66E6-44EA-A22B-8BDC3D3B3764}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=localhost;Initial Catalog=BikeStores DW;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Application Name=SSIS-proyecto3-{8155EB82-66E6-44EA-A22B-8BDC3D3B3764}localhost.BikeStores DW;Auto Translate=False;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>
