@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-QL9IOCR</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAegs4pSAGBU6jrF6bi0+qVgAAAAACAAAAAAAQZgAAAAEAACAAAABqJBJkWVD4ripNGlzZ40peMtEUu3SsFwpvJ1iy2Vq55AAAAAAOgAAAAAIAACAAAABUhktKOrrMUCKZvsqP7YEf1SeMD+AZA5tXOTqLeDksKZAAAABApCWonrZ/wvMlhEqDCnQajWS0ztEcfG7Y0M/FLH3aSYqlvCSWiB8wcaNKOwkHZ565VjzYhSNHWsz9fcuTpE3SbY44thzzhuXcEkFtvnyBFAec4WRPoezo9e3k++N45msjhdB39zstTqGuHY3i64ou3ty77HAf/ZIEw8CbDlC0gER1ymoYdH7eaRx3xyzuJgFAAAAAh7nmHsGDLtehJIQZQWGs3pD6jCgsVkwAHhMlUKK1ESGSB2etbHheskF7yE7tum8LrDdVpoQvqlkmcACeSXFm6w==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAegs4pSAGBU6jrF6bi0+qVgAAAAACAAAAAAAQZgAAAAEAACAAAAB9asizMdtMjq6eHb7sa9399LOfXm+NCxL/Mci9fKU+RQAAAAAOgAAAAAIAACAAAADM/oLRJJ/MFYe2SQsiolG9Wbr2U+7meufH2tfLKfdDTpAAAAC4E4xaBiBTWsBbPdj980flUDVzfMS8bMo+dVjiviuuDdcG5eXyzwlIeRIuOqc9j999GEf7qeULvLORXaZ+LBpk9OjuS7iwFxK01o+aRygtD+tgs/2K9SJ29X15ANKXpXgqT/pYqdklz5DvlWXv64yKYjTPBtUhMZf5C0hL21XSiRdmvPMqBysqhn9CtvYl4HhAAAAA7bFMK10mmZfSNGrkVqHMgmtc03GH0pz36ZonQKsQV1TgtQlq8AVrOmKCvoQnK61bHRloeDY93TgJ8YTG9dHrkQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -40,6 +40,7 @@
           <SSIS:Package SSIS:Name="extract_categorias.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="orquestador.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="transform_productos.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="extract_orden_items.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="localhost.BikeStores.conmgr" />
@@ -657,6 +658,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{9919657C-21AB-443B-B09F-9351A8005BE0}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="extract_orden_items.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{D01CF937-E8F2-41EC-9EDD-78172EDB5FB0}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">extract_orden_items</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">14</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{6E5B9EC2-73BF-49C0-88B4-7D1D13CEC295}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
