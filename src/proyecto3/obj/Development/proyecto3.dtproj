@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-QL9IOCR</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAegs4pSAGBU6jrF6bi0+qVgAAAAACAAAAAAAQZgAAAAEAACAAAADKFlWPNxfDgo4eqogPEVCIR42+RsaPZ2orUyzpFYRHWQAAAAAOgAAAAAIAACAAAAAfkyu0363k9Z8z+iPT0RuxWW7pgSUKLFpbOxBYQia0sJAAAABhQd7i9KIJK26zszfaRLe7dQgdISlnAAc+PzXhPOuhYvytP0dJo4zDGZJWLDcBsaKW0W4D32fq4Pj2HgBcHJl7O6/VOvLZgFEohMnl+c4MDimVhDhuXTeBwFe3rpwgs0RhxbzBf5Yu2dt8ZwvWHsOeEhCw6K5N9WPKr0NuFmemo8BmNEPVsM1LSC0Qkes6BLFAAAAAdBpDaThXC84uW19YpJNNNyIivjd6bX1mqkY2ph6F/y1q8L8Jy/aC0cSQqtlYt9jNkmSn7OPmLeC5SknPHJ3eDQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAegs4pSAGBU6jrF6bi0+qVgAAAAACAAAAAAAQZgAAAAEAACAAAADeHx57LhlIkuq4OM+QPGqHk2wdR4z11t4oyAWB0qxZswAAAAAOgAAAAAIAACAAAAB3sab6XEl+sTyCIJUq4c1+P6JTx6nt+AFTrrxqRx7P4pAAAAClu8r8+Ls9haVAXmHAPOMbY2sRCggoCgO+MZzxK71LRVLJTseEql1KQouxi+NFPSDHJBUTUE7QxO8HWC5p+L1+sRk+rPpY5LvadAZVel8BpeZRaZ62a//OPXXk9xFc1eJSbBfYi018OuVIh6KXtiDk7v25rOefjbVx/I8Uh92DfTuKOS/XLJbbvM+I3KWnDetAAAAA08e5Ds+QnMpaRPib99qmSqbsIyQeoaeRuaKlTiFN91UU53MSVonyrv2MtY+BKNXx8coe5FjREZ+2n01d25rmDg==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -44,6 +44,7 @@
           <SSIS:Package SSIS:Name="transform_clientes.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="transform_empleados.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="transform_tienda.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="transform_inventario.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="localhost.BikeStores.conmgr" />
@@ -708,10 +709,10 @@
                 <SSIS:Property SSIS:Name="Name">transform_empleados</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">10</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">7</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{9EED752D-52FA-4ED1-B5FE-B1EB2D381B62}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{110DDFEF-60E2-413A-975C-2B9C117E6F53}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
@@ -729,6 +730,23 @@
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionGUID">{B0BB6F0F-EF84-49B0-AF1B-15C3D40BFFB8}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="transform_inventario.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{A7401641-C144-48D1-B320-53061E21782F}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">transform_inventario</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">6</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{DC92DC35-1E25-45C7-8862-3D94B16081AA}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>
