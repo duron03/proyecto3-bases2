@@ -26,7 +26,7 @@
           <SSIS:Property SSIS:Name="CreatorComputerName">DESKTOP-QL9IOCR</SSIS:Property>
           <SSIS:Property SSIS:Name="Description">
           </SSIS:Property>
-          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAegs4pSAGBU6jrF6bi0+qVgAAAAACAAAAAAAQZgAAAAEAACAAAABj6UmTluiEqneMlpXeyZ065eAC3ea5eXHSAC4//3gwAQAAAAAOgAAAAAIAACAAAACl0tdXwzQLnN4iZbJP3AFY11/NktGp7rvMqgkFSkaDvpAAAAAzH/A/Q9dTHU9WaLThEhP1ZSjHreltqyy5wir6gve9+gvHwxoNcxoRwqQ2lQMyyR2YftFxpz4zKznTsTr8UPlaP9UfjAS3JRpyfy7tDiWuQXRZtTyFCeLasAnBpHtNVyp6TkVlApIHbyOneBd58+DQrlQffjGSb/+t7Ygk+ujnv3vyWdjmKfXh5MYwlT64BWZAAAAApLeLmR7WJZwxwguhYmG/ruucnfUZAGwiVbel5EKysugjrAgruYIuvbDCLi/3pcMvq1aDfFFwTvG2zG61B59vRQ==</SSIS:Property>
+          <SSIS:Property SSIS:Name="PasswordVerifier" SSIS:Sensitive="1">AQAAANCMnd8BFdERjHoAwE/Cl+sBAAAAegs4pSAGBU6jrF6bi0+qVgAAAAACAAAAAAAQZgAAAAEAACAAAADKFlWPNxfDgo4eqogPEVCIR42+RsaPZ2orUyzpFYRHWQAAAAAOgAAAAAIAACAAAAAfkyu0363k9Z8z+iPT0RuxWW7pgSUKLFpbOxBYQia0sJAAAABhQd7i9KIJK26zszfaRLe7dQgdISlnAAc+PzXhPOuhYvytP0dJo4zDGZJWLDcBsaKW0W4D32fq4Pj2HgBcHJl7O6/VOvLZgFEohMnl+c4MDimVhDhuXTeBwFe3rpwgs0RhxbzBf5Yu2dt8ZwvWHsOeEhCw6K5N9WPKr0NuFmemo8BmNEPVsM1LSC0Qkes6BLFAAAAAdBpDaThXC84uW19YpJNNNyIivjd6bX1mqkY2ph6F/y1q8L8Jy/aC0cSQqtlYt9jNkmSn7OPmLeC5SknPHJ3eDQ==</SSIS:Property>
           <SSIS:Property SSIS:Name="FormatVersion">1</SSIS:Property>
         </SSIS:Properties>
         <SSIS:Packages>
@@ -43,6 +43,7 @@
           <SSIS:Package SSIS:Name="extract_orden_items.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="transform_clientes.dtsx" SSIS:EntryPoint="1" />
           <SSIS:Package SSIS:Name="transform_empleados.dtsx" SSIS:EntryPoint="1" />
+          <SSIS:Package SSIS:Name="transform_tienda.dtsx" SSIS:EntryPoint="1" />
         </SSIS:Packages>
         <SSIS:ConnectionManagers>
           <SSIS:ConnectionManager SSIS:Name="localhost.BikeStores.conmgr" />
@@ -707,10 +708,27 @@
                 <SSIS:Property SSIS:Name="Name">transform_empleados</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionBuild">7</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">10</SSIS:Property>
                 <SSIS:Property SSIS:Name="VersionComments">
                 </SSIS:Property>
-                <SSIS:Property SSIS:Name="VersionGUID">{110DDFEF-60E2-413A-975C-2B9C117E6F53}</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{9EED752D-52FA-4ED1-B5FE-B1EB2D381B62}</SSIS:Property>
+                <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
+                <SSIS:Property SSIS:Name="Description">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="ProtectionLevel">1</SSIS:Property>
+              </SSIS:Properties>
+              <SSIS:Parameters />
+            </SSIS:PackageMetaData>
+            <SSIS:PackageMetaData SSIS:Name="transform_tienda.dtsx">
+              <SSIS:Properties>
+                <SSIS:Property SSIS:Name="ID">{73D63FF9-5751-4788-B25F-E196883C451A}</SSIS:Property>
+                <SSIS:Property SSIS:Name="Name">transform_tienda</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMajor">1</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionMinor">0</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionBuild">14</SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionComments">
+                </SSIS:Property>
+                <SSIS:Property SSIS:Name="VersionGUID">{B0BB6F0F-EF84-49B0-AF1B-15C3D40BFFB8}</SSIS:Property>
                 <SSIS:Property SSIS:Name="PackageFormatVersion">8</SSIS:Property>
                 <SSIS:Property SSIS:Name="Description">
                 </SSIS:Property>

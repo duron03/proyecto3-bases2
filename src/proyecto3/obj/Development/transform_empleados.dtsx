@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="transform_empleados"
   DTS:PackageType="5"
-  DTS:VersionBuild="7"
-  DTS:VersionGUID="{110DDFEF-60E2-413A-975C-2B9C117E6F53}">
+  DTS:VersionBuild="10"
+  DTS:VersionGUID="{9EED752D-52FA-4ED1-B5FE-B1EB2D381B62}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -1177,13 +1177,25 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
       <GraphLayout
         Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="215.555555555556,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Dimensión de variación lenta"
-          TopLeft="200.722222222222,107.277777777778" />
+          Size="190.222222222223,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Comando de OLE DB 1"
+          TopLeft="459.388888888889,209.055555555556" />
         <NodeLayout
           Size="167.111111111112,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Origen de OLE DB"
           TopLeft="224.944444444444,5.49999999999991" />
+        <NodeLayout
+          Size="215.555555555556,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Dimensión de variación lenta"
+          TopLeft="200.722222222222,107.277777777778" />
+        <NodeLayout
+          Size="181.333333333334,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Comando de OLE DB"
+          TopLeft="217.833333333333,209.055555555556" />
+        <NodeLayout
+          Size="152,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Insertar destino"
+          TopLeft="5.50000000000006,207.19841280713" />
         <EdgeLayout
           Id="Package\Tarea Flujo de datos.Paths[Salida de origen de OLE DB]"
           TopLeft="308.5,47.2777777777777">
@@ -1206,50 +1218,6 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
             <EdgeLabelCollection />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="152,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Insertar destino"
-          TopLeft="5.50000000000006,209.055555555556" />
-        <EdgeLayout
-          Id="Package\Tarea Flujo de datos.Paths[Nueva salida]"
-          TopLeft="256.611111111111,149.055555555556">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="-175.111111111111,60.0000000000002"
-              Start="0,0"
-              End="-175.111111111111,52.5000000000002">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,16.4887983706721" />
-                  <mssgle:CubicBezierSegment
-                    Point1="0,16.4887983706721"
-                    Point2="0,20.4887983706721"
-                    Point3="-4,20.4887983706721" />
-                  <mssgle:LineSegment
-                    End="-171.111111111111,20.4887983706721" />
-                  <mssgle:CubicBezierSegment
-                    Point1="-171.111111111111,20.4887983706721"
-                    Point2="-175.111111111111,20.4887983706721"
-                    Point3="-175.111111111111,24.4887983706721" />
-                  <mssgle:LineSegment
-                    End="-175.111111111111,52.5000000000002" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-115.843914930556,25.4887983706721,56.57671875,9.7490234375"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <NodeLayout
-          Size="181.333333333334,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Comando de OLE DB"
-          TopLeft="217.833333333333,209.055555555556" />
         <EdgeLayout
           Id="Package\Tarea Flujo de datos.Paths[Salida de actualizaciones de miembros deducidos]"
           TopLeft="308.5,149.055555555556">
@@ -1274,10 +1242,6 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
-        <NodeLayout
-          Size="190.222222222223,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Comando de OLE DB 1"
-          TopLeft="459.388888888889,209.055555555556" />
         <EdgeLayout
           Id="Package\Tarea Flujo de datos.Paths[Salida de actualizaciones de atributos variables]"
           TopLeft="360.388888888889,149.055555555556">
@@ -1314,9 +1278,58 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tarea Flujo de datos.Paths[Nueva salida]"
+          TopLeft="256.611111111111,149.055555555556">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="-175.111111111111,58.142857251575"
+              Start="0,0"
+              End="-175.111111111111,50.642857251575">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,15.8546213153715" />
+                  <mssgle:CubicBezierSegment
+                    Point1="0,15.8546213153715"
+                    Point2="0,19.8546213153715"
+                    Point3="-4,19.8546213153715" />
+                  <mssgle:LineSegment
+                    End="-171.111111111111,19.8546213153715" />
+                  <mssgle:CubicBezierSegment
+                    Point1="-171.111111111111,19.8546213153715"
+                    Point2="-175.111111111111,19.8546213153715"
+                    Point3="-175.111111111111,23.8546213153715" />
+                  <mssgle:LineSegment
+                    End="-175.111111111111,50.642857251575" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-115.843914930556,24.8546213153715,56.57671875,9.7490234375"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
   <PipelineComponentMetadata
     design-time-name="Package\Tarea Flujo de datos\Dimensión de variación lenta">
     <Properties>
@@ -1388,19 +1401,6 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
   &lt;DateVariable&gt;System::ContainerStartTime&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;true&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
