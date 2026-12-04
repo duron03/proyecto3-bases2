@@ -2,7 +2,7 @@
 <BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProjectInfo>
     <Name>proyecto3</Name>
-    <LastWriteTime>2026-12-04T22:30:23.5081551Z</LastWriteTime>
+    <LastWriteTime>2026-12-04T23:28:53.1703659Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
@@ -78,7 +78,12 @@
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>transform_inventario.dtsx</Name>
-      <LastWriteTime>2026-12-04T22:30:23.4374138Z</LastWriteTime>
+      <LastWriteTime>2026-12-04T22:30:36.4812651Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_orden_items.dtsx</Name>
+      <LastWriteTime>2026-12-04T23:28:53.098531Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
   </LastBuildInfos>
