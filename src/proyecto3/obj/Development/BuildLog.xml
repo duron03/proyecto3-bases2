@@ -2,7 +2,7 @@
 <BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProjectInfo>
     <Name>proyecto3</Name>
-    <LastWriteTime>2026-12-05T00:29:59.7064559Z</LastWriteTime>
+    <LastWriteTime>2026-12-05T00:51:55.461376Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
@@ -48,7 +48,7 @@
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>orquestador.dtsx</Name>
-      <LastWriteTime>2026-12-03T22:46:45.7629076Z</LastWriteTime>
+      <LastWriteTime>2026-12-05T01:06:53.9377092Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
