@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="transform_clientes"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{08F7D3C8-3A94-4923-98E7-9E830020529C}">
+  DTS:VersionBuild="5"
+  DTS:VersionGUID="{23C33AFF-0576-4865-9B51-3254A3B29299}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -1898,13 +1898,13 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="167.111111111112,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Origen de OLE DB"
-          TopLeft="164.611111111111,5.50000000000002" />
-        <NodeLayout
           Size="215.555555555556,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Dimensión de variación lenta"
           TopLeft="140.388888888889,107.277777777778" />
+        <NodeLayout
+          Size="167.111111111112,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Origen de OLE DB"
+          TopLeft="164.611111111111,5.50000000000002" />
         <EdgeLayout
           Id="Package\Tarea Flujo de datos.Paths[Salida de origen de OLE DB]"
           TopLeft="248.166666666667,47.2777777777778">
@@ -2215,19 +2215,6 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Tarea Flujo de datos\Dimensión de variación lenta">
     <Properties>
       <Property>
@@ -2308,6 +2295,19 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
   &lt;DateVariable&gt;System::ContainerStartTime&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;true&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
