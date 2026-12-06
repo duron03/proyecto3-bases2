@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="transform_tienda"
   DTS:PackageType="5"
-  DTS:VersionBuild="16"
-  DTS:VersionGUID="{538D451C-1750-45EE-9D13-C3F72774DEA5}">
+  DTS:VersionBuild="20"
+  DTS:VersionGUID="{234353FD-2C49-4BA9-B1D0-B5903593B355}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -197,7 +197,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimStores] SET [end_date] = ? WHERE [store_id] = ? AND [end_date] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimStores_hist] SET [end_date] = ? WHERE [store_id] = ? AND [end_date] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -309,7 +309,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimStores] SET [city] = ?,[email] = ?,[phone] = ?,[state] = ?,[store_name] = ?,[street] = ?,[zip_code] = ? WHERE [store_id] = ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimStores_hist] SET [city] = ?,[email] = ?,[phone] = ?,[state] = ?,[store_name] = ?,[street] = ?,[zip_code] = ? WHERE [store_id] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -551,7 +551,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimStores] SET [email] = ?,[phone] = ? WHERE [store_id] = ? AND [end_date] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimStores_hist] SET [email] = ?,[phone] = ? WHERE [store_id] = ? AND [end_date] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -682,7 +682,7 @@
                   dataType="System.String"
                   description="Especifica la instrucción SELECT utilizada para crear un conjunto de filas de esquema."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [city], [email], [phone], [state], [store_id], [store_name], [street], [zip_code],[start_date],[end_date] FROM [sales].[DimStores]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [city], [email], [phone], [state], [store_id], [store_name], [street], [zip_code],[start_date],[end_date] FROM [sales].[DimStores_hist]</property>
                 <property
                   dataType="System.String"
                   description="Especifica la cláusula WHERE de la instrucción SELECT que selecciona la fila actual de entre filas con claves empresariales idénticas."
@@ -975,7 +975,7 @@
                 <property
                   dataType="System.String"
                   description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
-                  name="OpenRowset">[sales].[DimStores]</property>
+                  name="OpenRowset">[sales].[DimStores_hist]</property>
                 <property
                   dataType="System.String"
                   description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
@@ -1102,6 +1102,10 @@
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tarea Flujo de datos\Insertar destino.Inputs[Entrada de destino de OLE DB].ExternalColumns[store_key]"
+                      dataType="i4"
+                      name="store_key" />
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Insertar destino.Inputs[Entrada de destino de OLE DB].ExternalColumns[store_id]"
                       dataType="i4"
@@ -1877,13 +1881,13 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
       <GraphLayout
         Capacity="32" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:mssgm="clr-namespace:Microsoft.SqlServer.Graph.Model;assembly=Microsoft.SqlServer.Graph">
         <NodeLayout
-          Size="167.111111111112,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Origen de OLE DB"
-          TopLeft="164.611111111111,5.50000000000002" />
-        <NodeLayout
           Size="215.555555555556,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Dimensión de variación lenta"
           TopLeft="140.388888888889,107.277777777778" />
+        <NodeLayout
+          Size="167.111111111112,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Origen de OLE DB"
+          TopLeft="164.611111111111,5.50000000000002" />
         <EdgeLayout
           Id="Package\Tarea Flujo de datos.Paths[Salida de origen de OLE DB]"
           TopLeft="248.166666666667,47.2777777777778">
@@ -2194,19 +2198,6 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q2:string">Table</Value>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Tarea Flujo de datos\Dimensión de variación lenta">
     <Properties>
       <Property>
@@ -2215,7 +2206,7 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
           type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
   &lt;ConnectionID&gt;{8155EB82-66E6-44EA-A22B-8BDC3D3B3764}&lt;/ConnectionID&gt;
-  &lt;TableName&gt;[sales].[DimStores]&lt;/TableName&gt;
+  &lt;TableName&gt;[sales].[DimStores_hist]&lt;/TableName&gt;
   &lt;InputToColumnsCollection&gt;
     &lt;InputColumnToDBColumn&gt;
       &lt;IdentificationString&gt;Origen de OLE DB.Salidas[Salida de origen de OLE DB].Columnas[city]&lt;/IdentificationString&gt;
@@ -2287,6 +2278,19 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
   &lt;DateVariable&gt;System::ContainerStartTime&lt;/DateVariable&gt;
   &lt;EnableInferredSupport&gt;true&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
       </Property>
     </Properties>
   </PipelineComponentMetadata>

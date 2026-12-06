@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="transform_clientes"
   DTS:PackageType="5"
-  DTS:VersionBuild="5"
-  DTS:VersionGUID="{23C33AFF-0576-4865-9B51-3254A3B29299}">
+  DTS:VersionBuild="6"
+  DTS:VersionGUID="{907E1ADD-5CE3-4D47-BF37-348CA71525D3}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -197,7 +197,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimCustomers] SET [end_date] = ? WHERE [customer_id] = ? AND [end_date] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimCustomers_hist] SET [end_date] = ? WHERE [customer_id] = ? AND [end_date] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -309,7 +309,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimCustomers] SET [city] = ?,[email] = ?,[full_name] = ?,[phone] = ?,[state] = ?,[street] = ?,[zip_code] = ? WHERE [customer_id] = ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimCustomers_hist] SET [city] = ?,[email] = ?,[full_name] = ?,[phone] = ?,[state] = ?,[street] = ?,[zip_code] = ? WHERE [customer_id] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -551,7 +551,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimCustomers] SET [email] = ?,[full_name] = ?,[phone] = ? WHERE [customer_id] = ? AND [end_date] IS NULL</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimCustomers_hist] SET [email] = ?,[full_name] = ?,[phone] = ? WHERE [customer_id] = ? AND [end_date] IS NULL</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -703,7 +703,7 @@
                   dataType="System.String"
                   description="Especifica la instrucción SELECT utilizada para crear un conjunto de filas de esquema."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [city], [customer_id], [email], [full_name], [phone], [state], [street], [zip_code],[start_date],[end_date] FROM [sales].[DimCustomers]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [city], [customer_id], [email], [full_name], [phone], [state], [street], [zip_code],[start_date],[end_date] FROM [sales].[DimCustomers_hist]</property>
                 <property
                   dataType="System.String"
                   description="Especifica la cláusula WHERE de la instrucción SELECT que selecciona la fila actual de entre filas con claves empresariales idénticas."
@@ -996,7 +996,7 @@
                 <property
                   dataType="System.String"
                   description="Especifica el nombre del objeto de base de datos usado para abrir un conjunto de filas."
-                  name="OpenRowset">[sales].[DimCustomers]</property>
+                  name="OpenRowset">[sales].[DimCustomers_hist]</property>
                 <property
                   dataType="System.String"
                   description="Especifica la variable que contiene el nombre del objeto de base de datos usado para abrir un conjunto de filas."
@@ -1123,6 +1123,10 @@
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tarea Flujo de datos\Insertar destino.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_key]"
+                      dataType="i4"
+                      name="customer_key" />
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Insertar destino.Inputs[Entrada de destino de OLE DB].ExternalColumns[customer_id]"
                       dataType="i4"
@@ -2223,7 +2227,7 @@ INNER JOIN [production].[categories] AS PC ON PP.category_id = PC.category_id;</
           type="q2:string">&lt;?xml version="1.0" encoding="utf-16"?&gt;
 &lt;SCDWizardMetadata xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"&gt;
   &lt;ConnectionID&gt;{8155EB82-66E6-44EA-A22B-8BDC3D3B3764}&lt;/ConnectionID&gt;
-  &lt;TableName&gt;[sales].[DimCustomers]&lt;/TableName&gt;
+  &lt;TableName&gt;[sales].[DimCustomers_hist]&lt;/TableName&gt;
   &lt;InputToColumnsCollection&gt;
     &lt;InputColumnToDBColumn&gt;
       &lt;IdentificationString&gt;Origen de OLE DB.Salidas[Salida de origen de OLE DB].Columnas[city]&lt;/IdentificationString&gt;

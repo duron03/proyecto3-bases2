@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="transform_orden_items"
   DTS:PackageType="5"
-  DTS:VersionBuild="2"
-  DTS:VersionGUID="{042DE65F-A1AA-4D00-A6EB-0F54CF846232}">
+  DTS:VersionBuild="3"
+  DTS:VersionGUID="{F6F90FA9-5968-448D-841A-2A94791067F1}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -49,7 +49,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimOrder_items] SET [discount] = ?,[list_price] = ?,[product_brand_name] = ?,[product_category_name] = ?,[product_name] = ?,[quantity] = ? WHERE [item_id] = ? AND [order_id] = ? AND [product_brand_id] = ? AND [product_category_id] = ? AND [product_id] = ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimOrder_items] SET [discount] = ?,[item_id] = ?,[list_price] = ?,[product_brand_id] = ?,[product_brand_name] = ?,[product_category_id] = ?,[product_category_name] = ?,[product_id] = ?,[product_name] = ?,[quantity] = ? WHERE [order_id] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -83,7 +83,7 @@
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[item_id]"
                       cachedDataType="i4"
                       cachedName="item_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_6]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_1]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[item_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[list_price]"
@@ -91,19 +91,19 @@
                       cachedName="list_price"
                       cachedPrecision="10"
                       cachedScale="2"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_1]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[list_price]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[order_id]"
                       cachedDataType="i4"
                       cachedName="order_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_7]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_10]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[product_brand_id]"
                       cachedDataType="i4"
                       cachedName="product_brand_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_8]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_3]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_brand_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[product_brand_name]"
@@ -111,13 +111,13 @@
                       cachedDataType="str"
                       cachedLength="255"
                       cachedName="product_brand_name"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_4]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_brand_name]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[product_category_id]"
                       cachedDataType="i4"
                       cachedName="product_category_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_9]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_5]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_category_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[product_category_name]"
@@ -125,13 +125,13 @@
                       cachedDataType="str"
                       cachedLength="255"
                       cachedName="product_category_name"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_3]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_6]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_category_name]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[product_id]"
                       cachedDataType="i4"
                       cachedName="product_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_10]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_7]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[product_name]"
@@ -139,13 +139,13 @@
                       cachedDataType="str"
                       cachedLength="255"
                       cachedName="product_name"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_4]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_8]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_name]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].Columns[quantity]"
                       cachedDataType="i4"
                       cachedName="quantity"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_5]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_9]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[quantity]" />
                   </inputColumns>
                   <externalMetadataColumns
@@ -165,8 +165,19 @@
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_1]"
+                      dataType="i4"
+                      name="Param_1">
+                      <properties>
+                        <property
+                          dataType="System.Int32"
+                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
+                          name="DBParamInfoFlags">81</property>
+                      </properties>
+                    </externalMetadataColumn>
+                    <externalMetadataColumn
+                      refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
                       dataType="numeric"
-                      name="Param_1"
+                      name="Param_2"
                       precision="10"
                       scale="2">
                       <properties>
@@ -177,29 +188,14 @@
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
-                      codePage="1252"
-                      dataType="str"
-                      length="255"
-                      name="Param_2">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">65</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_3]"
-                      codePage="1252"
-                      dataType="str"
-                      length="255"
+                      dataType="i4"
                       name="Param_3">
                       <properties>
                         <property
                           dataType="System.Int32"
                           description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">65</property>
+                          name="DBParamInfoFlags">81</property>
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
@@ -228,13 +224,15 @@
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_6]"
-                      dataType="i4"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="Param_6">
                       <properties>
                         <property
                           dataType="System.Int32"
                           description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">81</property>
+                          name="DBParamInfoFlags">65</property>
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
@@ -250,13 +248,15 @@
                     </externalMetadataColumn>
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_8]"
-                      dataType="i4"
+                      codePage="1252"
+                      dataType="str"
+                      length="255"
                       name="Param_8">
                       <properties>
                         <property
                           dataType="System.Int32"
                           description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">81</property>
+                          name="DBParamInfoFlags">65</property>
                       </properties>
                     </externalMetadataColumn>
                     <externalMetadataColumn
@@ -334,7 +334,7 @@
                   description="Comando SQL para ejecutar."
                   expressionType="Notify"
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimOrder_items] SET [list_price] = ?,[product_brand_name] = ?,[product_category_name] = ?,[product_name] = ? WHERE [item_id] = ? AND [order_id] = ? AND [product_brand_id] = ? AND [product_category_id] = ? AND [product_id] = ?</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">UPDATE [sales].[DimOrder_items] SET [list_price] = ?,[product_brand_name] = ?,[product_category_name] = ?,[product_name] = ? WHERE [order_id] = ?</property>
                 <property
                   dataType="System.Int32"
                   description="Especifica la página de códigos de columna para utilizar cuando la información de página de códigos no está disponible en el origen de datos."
@@ -357,12 +357,6 @@
                   name="Entrada de comando de OLE DB">
                   <inputColumns>
                     <inputColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[item_id]"
-                      cachedDataType="i4"
-                      cachedName="item_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_4]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[item_id]" />
-                    <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[list_price]"
                       cachedDataType="numeric"
                       cachedName="list_price"
@@ -374,14 +368,8 @@
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[order_id]"
                       cachedDataType="i4"
                       cachedName="order_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_5]"
+                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_4]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[order_id]" />
-                    <inputColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[product_brand_id]"
-                      cachedDataType="i4"
-                      cachedName="product_brand_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_6]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_brand_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[product_brand_name]"
                       cachedCodepage="1252"
@@ -391,12 +379,6 @@
                       externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_1]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_brand_name]" />
                     <inputColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[product_category_id]"
-                      cachedDataType="i4"
-                      cachedName="product_category_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_7]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_category_id]" />
-                    <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[product_category_name]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -404,12 +386,6 @@
                       cachedName="product_category_name"
                       externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_2]"
                       lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_category_name]" />
-                    <inputColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[product_id]"
-                      cachedDataType="i4"
-                      cachedName="product_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_8]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_id]" />
                     <inputColumn
                       refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].Columns[product_name]"
                       cachedCodepage="1252"
@@ -484,50 +460,6 @@
                           name="DBParamInfoFlags">81</property>
                       </properties>
                     </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_5]"
-                      dataType="i4"
-                      name="Param_5">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_6]"
-                      dataType="i4"
-                      name="Param_6">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_7]"
-                      dataType="i4"
-                      name="Param_7">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
-                    <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Comando de OLE DB 1.Inputs[Entrada de comando de OLE DB].ExternalColumns[Param_8]"
-                      dataType="i4"
-                      name="Param_8">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          description="Información de parámetros. Coincide con los valores de DBPARAMFLAGSENUM de OLE DB."
-                          name="DBParamInfoFlags">81</property>
-                      </properties>
-                    </externalMetadataColumn>
                   </externalMetadataColumns>
                 </input>
               </inputs>
@@ -575,7 +507,7 @@
                   dataType="System.String"
                   description="Especifica la instrucción SELECT utilizada para crear un conjunto de filas de esquema."
                   name="SqlCommand"
-                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [discount], [item_id], [list_price], [order_id], [product_brand_id], [product_brand_name], [product_category_id], [product_category_name], [product_id], [product_name], [quantity] FROM [sales].[DimOrder_items]</property>
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor">SELECT [discount], [list_price], [order_id], [product_brand_name], [product_category_name], [product_name], [quantity] FROM [sales].[DimOrder_items]</property>
                 <property
                   dataType="System.String"
                   description="Especifica la cláusula WHERE de la instrucción SELECT que selecciona la fila actual de entre filas con claves empresariales idénticas."
@@ -639,19 +571,6 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[item_id]"
-                      cachedDataType="i4"
-                      cachedName="item_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[item_id]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[item_id]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          name="ColumnType"
-                          typeConverter="ColumnType">1</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[list_price]"
                       cachedDataType="numeric"
                       cachedName="list_price"
@@ -680,19 +599,6 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[product_brand_id]"
-                      cachedDataType="i4"
-                      cachedName="product_brand_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_brand_id]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_brand_id]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          name="ColumnType"
-                          typeConverter="ColumnType">1</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[product_brand_name]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -708,19 +614,6 @@
                       </properties>
                     </inputColumn>
                     <inputColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[product_category_id]"
-                      cachedDataType="i4"
-                      cachedName="product_category_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_category_id]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_category_id]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          name="ColumnType"
-                          typeConverter="ColumnType">1</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[product_category_name]"
                       cachedCodepage="1252"
                       cachedDataType="str"
@@ -733,19 +626,6 @@
                           dataType="System.Int32"
                           name="ColumnType"
                           typeConverter="ColumnType">2</property>
-                      </properties>
-                    </inputColumn>
-                    <inputColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].Columns[product_id]"
-                      cachedDataType="i4"
-                      cachedName="product_id"
-                      externalMetadataColumnId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_id]"
-                      lineageId="Package\Tarea Flujo de datos\Origen de OLE DB.Outputs[Salida de origen de OLE DB].Columns[product_id]">
-                      <properties>
-                        <property
-                          dataType="System.Int32"
-                          name="ColumnType"
-                          typeConverter="ColumnType">1</property>
                       </properties>
                     </inputColumn>
                     <inputColumn
@@ -786,10 +666,6 @@
                       precision="4"
                       scale="2" />
                     <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[item_id]"
-                      dataType="i4"
-                      name="item_id" />
-                    <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[list_price]"
                       dataType="numeric"
                       name="list_price"
@@ -800,29 +676,17 @@
                       dataType="i4"
                       name="order_id" />
                     <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_brand_id]"
-                      dataType="i4"
-                      name="product_brand_id" />
-                    <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_brand_name]"
                       codePage="1252"
                       dataType="str"
                       length="255"
                       name="product_brand_name" />
                     <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_category_id]"
-                      dataType="i4"
-                      name="product_category_id" />
-                    <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_category_name]"
                       codePage="1252"
                       dataType="str"
                       length="255"
                       name="product_category_name" />
-                    <externalMetadataColumn
-                      refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_id]"
-                      dataType="i4"
-                      name="product_id" />
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Dimensión de variación lenta.Inputs[Entrada de dimensión de variación lenta].ExternalColumns[product_name]"
                       codePage="1252"
@@ -1038,6 +902,10 @@
                   </inputColumns>
                   <externalMetadataColumns
                     isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Tarea Flujo de datos\Insertar destino.Inputs[Entrada de destino de OLE DB].ExternalColumns[order_item_key]"
+                      dataType="i4"
+                      name="order_item_key" />
                     <externalMetadataColumn
                       refId="Package\Tarea Flujo de datos\Insertar destino.Inputs[Entrada de destino de OLE DB].ExternalColumns[order_id]"
                       dataType="i4"
@@ -1648,14 +1516,6 @@ INNER JOIN production.categories AS pc ON pp.category_id = pc.category_id</prope
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
-    <Properties>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
     design-time-name="Package\Tarea Flujo de datos\Dimensión de variación lenta">
     <Properties>
       <Property>
@@ -1675,7 +1535,7 @@ INNER JOIN production.categories AS pc ON pp.category_id = pc.category_id</prope
     &lt;InputColumnToDBColumn&gt;
       &lt;IdentificationString&gt;Origen de OLE DB.Salidas[Salida de origen de OLE DB].Columnas[item_id]&lt;/IdentificationString&gt;
       &lt;ColumnName&gt;item_id&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
       &lt;ChangeType&gt;None&lt;/ChangeType&gt;
     &lt;/InputColumnToDBColumn&gt;
     &lt;InputColumnToDBColumn&gt;
@@ -1693,7 +1553,7 @@ INNER JOIN production.categories AS pc ON pp.category_id = pc.category_id</prope
     &lt;InputColumnToDBColumn&gt;
       &lt;IdentificationString&gt;Origen de OLE DB.Salidas[Salida de origen de OLE DB].Columnas[product_brand_id]&lt;/IdentificationString&gt;
       &lt;ColumnName&gt;product_brand_id&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
       &lt;ChangeType&gt;None&lt;/ChangeType&gt;
     &lt;/InputColumnToDBColumn&gt;
     &lt;InputColumnToDBColumn&gt;
@@ -1705,7 +1565,7 @@ INNER JOIN production.categories AS pc ON pp.category_id = pc.category_id</prope
     &lt;InputColumnToDBColumn&gt;
       &lt;IdentificationString&gt;Origen de OLE DB.Salidas[Salida de origen de OLE DB].Columnas[product_category_id]&lt;/IdentificationString&gt;
       &lt;ColumnName&gt;product_category_id&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
       &lt;ChangeType&gt;None&lt;/ChangeType&gt;
     &lt;/InputColumnToDBColumn&gt;
     &lt;InputColumnToDBColumn&gt;
@@ -1717,7 +1577,7 @@ INNER JOIN production.categories AS pc ON pp.category_id = pc.category_id</prope
     &lt;InputColumnToDBColumn&gt;
       &lt;IdentificationString&gt;Origen de OLE DB.Salidas[Salida de origen de OLE DB].Columnas[product_id]&lt;/IdentificationString&gt;
       &lt;ColumnName&gt;product_id&lt;/ColumnName&gt;
-      &lt;KeyType&gt;BusinessKey&lt;/KeyType&gt;
+      &lt;KeyType&gt;None&lt;/KeyType&gt;
       &lt;ChangeType&gt;None&lt;/ChangeType&gt;
     &lt;/InputColumnToDBColumn&gt;
     &lt;InputColumnToDBColumn&gt;
@@ -1750,6 +1610,14 @@ INNER JOIN production.categories AS pc ON pp.category_id = pc.category_id</prope
   &lt;DateVariable /&gt;
   &lt;EnableInferredSupport&gt;true&lt;/EnableInferredSupport&gt;
 &lt;/SCDWizardMetadata&gt;</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tarea Flujo de datos\Origen de OLE DB">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
