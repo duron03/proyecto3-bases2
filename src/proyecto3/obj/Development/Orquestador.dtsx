@@ -1,4 +1,4 @@
-﻿<?xml version="1.0"?>
+<?xml version="1.0"?>
 <DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
   DTS:refId="Package"
   DTS:CreationDate="11/30/2026 4:41:11 PM"
@@ -11,8 +11,8 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="orquestador"
   DTS:PackageType="5"
-  DTS:VersionBuild="4"
-  DTS:VersionGUID="{95245919-5B98-4374-8489-92DAA48D60C2}">
+  DTS:VersionBuild="28"
+  DTS:VersionGUID="{1CA59017-31E8-4004-825F-9C8849DF2F2C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
@@ -57,7 +57,7 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_clientes.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -74,7 +74,7 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_empleados.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -91,7 +91,7 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_inventario.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -108,7 +108,7 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_marcas.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -125,7 +125,24 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_ordenes.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\extract\orden_items"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{fafaf016-6b5a-44cd-9790-32d5c17a989a}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="orden_items"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>extract_orden_items.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -142,7 +159,7 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_productos.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -159,7 +176,7 @@
           <DTS:ObjectData>
             <ExecutePackageTask>
               <UseProjectReference>True</UseProjectReference>
-              <PackageName>extract_categorias.dtsx</PackageName>
+              <PackageName>extract_tienda.dtsx</PackageName>
             </ExecutePackageTask>
           </DTS:ObjectData>
         </DTS:Executable>
@@ -216,14 +233,238 @@
         <DTS:PrecedenceConstraint
           DTS:refId="Package\extract.PrecedenceConstraints[Restricción 6]"
           DTS:CreationName=""
-          DTS:DTSID="{9B213F26-5BB5-4158-ACD6-DD46E84A0D12}"
+          DTS:DTSID="{4E21E537-DF07-4E20-B645-E66A90BF7A98}"
           DTS:From="Package\extract\ordenes"
           DTS:LogicalAnd="True"
           DTS:ObjectName="Restricción 6"
+          DTS:To="Package\extract\orden_items" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\extract.PrecedenceConstraints[Restricción 7]"
+          DTS:CreationName=""
+          DTS:DTSID="{49CA8DE3-A228-4DD3-B6B9-BBD6596E2B2F}"
+          DTS:From="Package\extract\orden_items"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción 7"
           DTS:To="Package\extract\tienda" />
       </DTS:PrecedenceConstraints>
     </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\fact_table"
+      DTS:CreationName="Microsoft.ExecutePackageTask"
+      DTS:Description="Tarea Ejecutar paquete"
+      DTS:DTSID="{3308fda1-2d9f-4b4d-937c-83d8e193415e}"
+      DTS:ExecutableType="Microsoft.ExecutePackageTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="fact_table"
+      DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <ExecutePackageTask>
+          <UseProjectReference>True</UseProjectReference>
+          <PackageName>fact_table.dtsx</PackageName>
+        </ExecutePackageTask>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\transform"
+      DTS:CreationName="STOCK:SEQUENCE"
+      DTS:Description="Contenedor de secuencias"
+      DTS:DTSID="{42cd5ece-659b-41f1-8926-49fb38881e47}"
+      DTS:ExecutableType="STOCK:SEQUENCE"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="transform">
+      <DTS:Variables />
+      <DTS:Executables>
+        <DTS:Executable
+          DTS:refId="Package\transform\clientes"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{6071aea8-990e-45d7-a5a2-0b7da3b7c364}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="clientes"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_clientes.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\transform\empleados"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{f3394a3f-9b29-49e0-8ddd-76c550709219}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="empleados"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_empleados.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\transform\inventario"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{66a228ff-c6e7-4d61-807c-eaf293a87f83}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="inventario"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_inventario.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\transform\ordenes"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{1358da54-a5a6-4835-8f5b-f1659eefcb91}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="ordenes"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_ordenes.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\transform\orden_items"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{b1b8a533-383c-40eb-a3be-d707be76a9f6}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="orden_items"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_orden_items.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\transform\productos"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{d6bcfcf7-c6e4-4d60-94b3-71320eaad178}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="productos"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_productos.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+        <DTS:Executable
+          DTS:refId="Package\transform\tienda"
+          DTS:CreationName="Microsoft.ExecutePackageTask"
+          DTS:Description="Tarea Ejecutar paquete"
+          DTS:DTSID="{61958c4c-4bc0-42fc-9530-0a1d6e3e6b81}"
+          DTS:ExecutableType="Microsoft.ExecutePackageTask"
+          DTS:LocaleID="-1"
+          DTS:ObjectName="tienda"
+          DTS:TaskContact="Microsoft Corporation; Microsoft SQL Server; Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+          <DTS:Variables />
+          <DTS:ObjectData>
+            <ExecutePackageTask>
+              <UseProjectReference>True</UseProjectReference>
+              <PackageName>transform_tienda.dtsx</PackageName>
+            </ExecutePackageTask>
+          </DTS:ObjectData>
+        </DTS:Executable>
+      </DTS:Executables>
+      <DTS:PrecedenceConstraints>
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\transform.PrecedenceConstraints[Restricción]"
+          DTS:CreationName=""
+          DTS:DTSID="{844c3d92-1cfc-49f1-a680-1cc349221e81}"
+          DTS:From="Package\transform\productos"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción"
+          DTS:To="Package\transform\clientes" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\transform.PrecedenceConstraints[Restricción 1]"
+          DTS:CreationName=""
+          DTS:DTSID="{da7cc51c-e24f-478e-817e-08180dfc3bc0}"
+          DTS:From="Package\transform\clientes"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción 1"
+          DTS:To="Package\transform\empleados" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\transform.PrecedenceConstraints[Restricción 2]"
+          DTS:CreationName=""
+          DTS:DTSID="{00047bb9-3ddc-4cbe-87a5-6b2081b3680e}"
+          DTS:From="Package\transform\empleados"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción 2"
+          DTS:To="Package\transform\inventario" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\transform.PrecedenceConstraints[Restricción 3]"
+          DTS:CreationName=""
+          DTS:DTSID="{bd643dcb-e9f3-4910-9b24-01b0e7276276}"
+          DTS:From="Package\transform\inventario"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción 3"
+          DTS:To="Package\transform\ordenes" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\transform.PrecedenceConstraints[Restricción 4]"
+          DTS:CreationName=""
+          DTS:DTSID="{3d07c138-0d38-47c1-adbc-c9d70324989e}"
+          DTS:From="Package\transform\ordenes"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción 4"
+          DTS:To="Package\transform\orden_items" />
+        <DTS:PrecedenceConstraint
+          DTS:refId="Package\transform.PrecedenceConstraints[Restricción 5]"
+          DTS:CreationName=""
+          DTS:DTSID="{f5c8fb35-4b68-4632-858e-7fe45816ab31}"
+          DTS:From="Package\transform\orden_items"
+          DTS:LogicalAnd="True"
+          DTS:ObjectName="Restricción 5"
+          DTS:To="Package\transform\tienda" />
+      </DTS:PrecedenceConstraints>
+    </DTS:Executable>
   </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{D062DE9C-9B6E-41E4-95CE-5491014900E4}"
+      DTS:From="Package\extract"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\transform" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{51016F32-3076-4464-9D6E-4ED38B530260}"
+      DTS:From="Package\transform"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\fact_table" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
 <!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
@@ -235,53 +476,57 @@
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="16" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        Capacity="64" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
-          Size="128,41.7777777777778"
+          Size="137.333333333334,41.7777777777778"
           Id="Package\extract\categorias"
-          TopLeft="35.6509130089315,45.1408607987271" />
+          TopLeft="37.2386418380229,45.1408607987271" />
         <NodeLayout
-          Size="124.888888888889,41.7777777777778"
-          Id="Package\extract\inventario"
-          TopLeft="37.206468564487,417.008551594451" />
-        <NodeLayout
-          Size="115.111111111112,41.7777777777778"
+          Size="137.333333333334,41.7777777777778"
           Id="Package\extract\clientes"
-          TopLeft="42.0953574533759,268.261475276162" />
+          TopLeft="37.2386418380229,269.969611019509" />
         <NodeLayout
-          Size="117.333333333334,41.7777777777778"
-          Id="Package\extract\ordenes"
-          TopLeft="40.9842463422648,491.382089753596" />
-        <NodeLayout
-          Size="125.333333333334,41.7777777777778"
-          Id="Package\extract\productos"
-          TopLeft="36.9842463422648,193.887937117017" />
-        <NodeLayout
-          Size="113.777777777778,41.7777777777778"
-          Id="Package\extract\marcas"
-          TopLeft="42.7620241200426,119.514398957872" />
-        <NodeLayout
-          Size="131.111111111112,41.7777777777778"
+          Size="137.333333333334,41.7777777777778"
           Id="Package\extract\empleados"
-          TopLeft="34.0953574533759,342.635013435307" />
+          TopLeft="37.2386418380229,344.91252775977" />
         <NodeLayout
-          Size="108,41.7777777777778"
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\extract\inventario"
+          TopLeft="37.2386418380229,419.85544450003" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\extract\marcas"
+          TopLeft="37.2386418380229,120.083777538988" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\extract\orden_items"
+          TopLeft="37.2386418380229,569.741277980552" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\extract\ordenes"
+          TopLeft="37.2386418380229,494.798361240291" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\extract\productos"
+          TopLeft="37.2386418380229,195.026694279248" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
           Id="Package\extract\tienda"
-          TopLeft="45.6509130089315,565.755627912741" />
+          TopLeft="37.2386418380229,644.684194720812" />
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción]"
-          TopLeft="99.6509130089315,86.9186385765049">
+          TopLeft="105.90530850469,86.9186385765049">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5957603813671"
+              EndConnector="0,33.1651389624829"
               Start="0,0"
-              End="0,25.0957603813671">
+              End="0,25.6651389624829">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0957603813671" />
+                    End="0,25.6651389624829" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -292,18 +537,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción 1]"
-          TopLeft="99.6509130089315,161.29217673565">
+          TopLeft="105.90530850469,161.861555316766">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5957603813671"
+              EndConnector="0,33.1651389624829"
               Start="0,0"
-              End="0,25.0957603813671">
+              End="0,25.6651389624829">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0957603813671" />
+                    End="0,25.6651389624829" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -314,18 +559,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción 2]"
-          TopLeft="99.6509130089315,235.665714894795">
+          TopLeft="105.90530850469,236.804472057026">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5957603813671"
+              EndConnector="0,33.1651389624829"
               Start="0,0"
-              End="0,25.0957603813671">
+              End="0,25.6651389624829">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0957603813671" />
+                    End="0,25.6651389624829" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -336,18 +581,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción 3]"
-          TopLeft="99.6509130089315,310.039253053939">
+          TopLeft="105.90530850469,311.747388797287">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5957603813671"
+              EndConnector="0,33.1651389624828"
               Start="0,0"
-              End="0,25.0957603813671">
+              End="0,25.6651389624828">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0957603813671" />
+                    End="0,25.6651389624828" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -358,18 +603,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción 4]"
-          TopLeft="99.6509130089315,384.412791213084">
+          TopLeft="105.90530850469,386.690305537547">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5957603813671"
+              EndConnector="0,33.1651389624829"
               Start="0,0"
-              End="0,25.0957603813671">
+              End="0,25.6651389624829">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0957603813671" />
+                    End="0,25.6651389624829" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -380,18 +625,18 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción 5]"
-          TopLeft="99.6509130089315,458.786329372229">
+          TopLeft="105.90530850469,461.633222277808">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.595760381367"
+              EndConnector="0,33.1651389624829"
               Start="0,0"
-              End="0,25.095760381367">
+              End="0,25.6651389624829">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.095760381367" />
+                    End="0,25.6651389624829" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -402,18 +647,40 @@
         </EdgeLayout>
         <EdgeLayout
           Id="Package\extract.PrecedenceConstraints[Restricción 6]"
-          TopLeft="99.6509130089315,533.159867531374">
+          TopLeft="105.90530850469,536.576139018069">
           <EdgeLayout.Curve>
             <mssgle:Curve
               StartConnector="{assembly:Null}"
-              EndConnector="0,32.5957603813671"
+              EndConnector="0,33.1651389624828"
               Start="0,0"
-              End="0,25.0957603813671">
+              End="0,25.6651389624828">
               <mssgle:Curve.Segments>
                 <mssgle:SegmentCollection
                   Capacity="5">
                   <mssgle:LineSegment
-                    End="0,25.0957603813671" />
+                    End="0,25.6651389624828" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\extract.PrecedenceConstraints[Restricción 7]"
+          TopLeft="105.90530850469,611.51905575833">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624828"
+              Start="0,0"
+              End="0,25.6651389624828">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624828" />
                 </mssgle:SegmentCollection>
               </mssgle:Curve.Segments>
             </mssgle:Curve>
@@ -425,10 +692,225 @@
         <ContainerLayout
           HeaderHeight="43"
           IsExpanded="True"
-          PanelSize="285.777777777778,634.666666666667"
-          Size="285.777777777778,677.777777777778"
+          PanelSize="224.888888888889,741.333333333334"
+          Size="224.888888888889,784.444444444445"
           Id="Package\extract"
-          TopLeft="59.2499974636983,120.642850402363" />
+          TopLeft="420.063472501481,97.1957558498726" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\fact_table"
+          TopLeft="1328.47215953559,468.529089183206" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\clientes"
+          TopLeft="37.2386418380229,120.083777538988" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\empleados"
+          TopLeft="37.2386418380229,195.026694279248" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\inventario"
+          TopLeft="37.2386418380229,269.969611019509" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\orden_items"
+          TopLeft="37.2386418380229,419.85544450003" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\ordenes"
+          TopLeft="37.2386418380229,344.91252775977" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\productos"
+          TopLeft="37.2386418380229,45.1408607987271" />
+        <NodeLayout
+          Size="137.333333333334,41.7777777777778"
+          Id="Package\transform\tienda"
+          TopLeft="37.2386418380229,494.798361240291" />
+        <EdgeLayout
+          Id="Package\transform.PrecedenceConstraints[Restricción]"
+          TopLeft="105.90530850469,86.9186385765049">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624829"
+              Start="0,0"
+              End="0,25.6651389624829">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624829" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\transform.PrecedenceConstraints[Restricción 1]"
+          TopLeft="105.90530850469,161.861555316766">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624829"
+              Start="0,0"
+              End="0,25.6651389624829">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624829" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\transform.PrecedenceConstraints[Restricción 2]"
+          TopLeft="105.90530850469,236.804472057026">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624829"
+              Start="0,0"
+              End="0,25.6651389624829">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624829" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\transform.PrecedenceConstraints[Restricción 3]"
+          TopLeft="105.90530850469,311.747388797287">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624829"
+              Start="0,0"
+              End="0,25.6651389624829">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624829" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\transform.PrecedenceConstraints[Restricción 4]"
+          TopLeft="105.90530850469,386.690305537547">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624829"
+              Start="0,0"
+              End="0,25.6651389624829">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624829" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\transform.PrecedenceConstraints[Restricción 5]"
+          TopLeft="105.90530850469,461.633222277808">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33.1651389624828"
+              Start="0,0"
+              End="0,25.6651389624828">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.6651389624828" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <ContainerLayout
+          HeaderHeight="43"
+          IsExpanded="True"
+          PanelSize="224.888888888889,741.333333333334"
+          Size="224.888888888889,784.444444444445"
+          Id="Package\transform"
+          TopLeft="874.267816018537,97.1957558498726" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="644.95236139037,489.417978072095">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="229.315454628167,0"
+              Start="0,0"
+              End="221.815454628167,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="221.815454628167,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="1099.15670490743,489.417978072095">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="229.315454628167,0"
+              Start="0,0"
+              End="221.815454628167,0">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="221.815454628167,0" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>

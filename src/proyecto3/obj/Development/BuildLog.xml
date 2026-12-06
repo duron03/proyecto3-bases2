@@ -2,7 +2,7 @@
 <BuildLog xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
   <ProjectInfo>
     <Name>proyecto3</Name>
-    <LastWriteTime>2026-11-30T22:48:06.8500374Z</LastWriteTime>
+    <LastWriteTime>2026-12-05T03:33:43.062897Z</LastWriteTime>
     <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
   </ProjectInfo>
   <LastBuildInfos>
@@ -48,7 +48,52 @@
     </ProjectBuildItemInfo>
     <ProjectBuildItemInfo>
       <Name>orquestador.dtsx</Name>
-      <LastWriteTime>2026-11-30T22:48:02.5403532Z</LastWriteTime>
+      <LastWriteTime>2026-12-06T01:30:36.7860313Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_productos.dtsx</Name>
+      <LastWriteTime>2026-12-03T22:59:29.5211512Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>extract_orden_items.dtsx</Name>
+      <LastWriteTime>2026-12-03T23:38:10.8809487Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_clientes.dtsx</Name>
+      <LastWriteTime>2026-12-05T02:31:10.0195703Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_empleados.dtsx</Name>
+      <LastWriteTime>2026-12-04T03:12:24.2721447Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_tienda.dtsx</Name>
+      <LastWriteTime>2026-12-05T02:30:23.7706527Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_inventario.dtsx</Name>
+      <LastWriteTime>2026-12-05T22:31:04.1152311Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_orden_items.dtsx</Name>
+      <LastWriteTime>2026-12-05T22:09:39.9036734Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>transform_ordenes.dtsx</Name>
+      <LastWriteTime>2026-12-05T00:30:27.7838256Z</LastWriteTime>
+      <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
+    </ProjectBuildItemInfo>
+    <ProjectBuildItemInfo>
+      <Name>fact_table.dtsx</Name>
+      <LastWriteTime>2026-12-06T01:44:57.3265807Z</LastWriteTime>
       <LastKnownProtectionLevel>EncryptSensitiveWithUserKey</LastKnownProtectionLevel>
     </ProjectBuildItemInfo>
   </LastBuildInfos>
