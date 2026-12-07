@@ -1,5 +1,8 @@
 # proyecto3-bases2
 
+### Enlace del repositorio:
+https://github.com/duron03/proyecto3-bases2
+
 ### Nombre y carné de los integrantes:
 
 - Noé López Durón (2024234500).
