@@ -6,15 +6,16 @@
 - Julián Pizarro Castro (2024146595).
 
 ### Estado del proyecto:
-En curso.
+Finalizado.
 
 ### Objetivos del proyecto.
 
 #### Cumplidos:
 
-#### No cumplidos:
-
----
+- Transformaciones (ETL).
+- Orquestador.
+- Data warehouse.
+- Dashboards de ventas e inventario.
 
 ## Estándar para la gestión de ramas.
 
