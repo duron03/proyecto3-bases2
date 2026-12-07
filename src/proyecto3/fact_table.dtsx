@@ -11,12 +11,46 @@
   DTS:LocaleID="3082"
   DTS:ObjectName="fact_table"
   DTS:PackageType="5"
-  DTS:VersionBuild="77"
-  DTS:VersionGUID="{E6F7C901-5014-41DC-A6D7-2A4981FB2E7E}">
+  DTS:VersionBuild="83"
+  DTS:VersionGUID="{2234501D-3915-42C5-AA1E-B98F6A8B141C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:Variables />
   <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Create Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{9FEF3BAF-2EA2-403F-B98E-76DE956D9C6E}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Create Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8155EB82-66E6-44EA-A22B-8BDC3D3B3764}"
+          SQLTask:SqlStatementSource="CREATE TABLE dbo.FactTable (&#xA;    order_key int NOT NULL,&#xA;    order_item_key int NOT NULL,&#xA;    product_key int NOT NULL,&#xA;    customer_key int NOT NULL,&#xA;    store_key int NOT NULL,&#xA;    staff_key int NOT NULL,&#xA;    stock_key int NOT NULL,&#xA;&#xA;    order_quantity int NOT NULL,&#xA;    current_stock_quantity int NOT NULL,&#xA;    list_price decimal(10, 2) NOT NULL,&#xA;    discount decimal(4, 2) NOT NULL,&#xA;    order_status tinyint NOT NULL,&#xA;&#xA;    order_date_key int NOT NULL,&#xA;    required_date_key int NOT NULL,&#xA;    shipped_date_key int NOT NULL,&#xA;&#xA;    CONSTRAINT CK_FactTable_OrderQuantity CHECK (order_quantity &gt; 0),&#xA;    CONSTRAINT CK_FactTable_CurrentStockQuantity CHECK (current_stock_quantity &gt;= 0),&#xA;    CONSTRAINT CK_FactTable_ListPrice CHECK (list_price &gt;= 0),&#xA;    CONSTRAINT CK_FactTable_Discount CHECK (discount BETWEEN 0 AND 1),&#xA;    CONSTRAINT CK_FactTable_OrderStatus CHECK (order_status IN (1, 2, 3, 4)),&#xA;&#xA;    CONSTRAINT FK_FactTable_DimOrders FOREIGN KEY (order_key) REFERENCES sales.DimOrders (order_key),&#xA;    CONSTRAINT FK_FactTable_DimOrder_items FOREIGN KEY (order_item_key) REFERENCES sales.DimOrder_items (order_item_key),&#xA;    CONSTRAINT FK_FactTable_DimProducts FOREIGN KEY (product_key) REFERENCES production.DimProducts (product_key),&#xA;    CONSTRAINT FK_FactTable_DimCustomers FOREIGN KEY (customer_key) REFERENCES sales.DimCustomers_hist (customer_key),&#xA;    CONSTRAINT FK_FactTable_DimStores FOREIGN KEY (store_key) REFERENCES sales.DimStores_hist (store_key),&#xA;    CONSTRAINT FK_FactTable_DimStaffs FOREIGN KEY (staff_key) REFERENCES sales.DimStaffs (staff_key),&#xA;    CONSTRAINT FK_FactTable_DimStocks FOREIGN KEY (stock_key) REFERENCES production.DimStocks (stocks_key),&#xA;    CONSTRAINT FK_FactTable_OrderDate FOREIGN KEY (order_date_key) REFERENCES dbo.DimDate (DateKey),&#xA;    CONSTRAINT FK_FactTable_RequiredDate FOREIGN KEY (required_date_key) REFERENCES dbo.DimDate (DateKey),&#xA;    CONSTRAINT FK_FactTable_ShippedDate FOREIGN KEY (shipped_date_key) REFERENCES dbo.DimDate (DateKey)&#xA;);" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Drop Table"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Tarea Ejecutar SQL"
+      DTS:DTSID="{82c03fa9-7472-4d9c-a989-3da2d81be2d0}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Drop Table"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{8155EB82-66E6-44EA-A22B-8BDC3D3B3764}"
+          SQLTask:SqlStatementSource="DROP TABLE IF EXISTS [dbo].[FactTable];" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
     <DTS:Executable
       DTS:refId="Package\Tarea Flujo de datos"
       DTS:CreationName="Microsoft.Pipeline"
@@ -2320,6 +2354,24 @@ where [refTable].[store_id] = ?</property>
       </DTS:ObjectData>
     </DTS:Executable>
   </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción]"
+      DTS:CreationName=""
+      DTS:DTSID="{764AF5F4-1E83-4FB1-8CBF-BE8B0FA76C42}"
+      DTS:From="Package\Drop Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción"
+      DTS:To="Package\Create Table" />
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Restricción 1]"
+      DTS:CreationName=""
+      DTS:DTSID="{A90F06E1-4425-4A4F-B2AC-528B1EBFEFD9}"
+      DTS:From="Package\Create Table"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Restricción 1"
+      DTS:To="Package\Tarea Flujo de datos" />
+  </DTS:PrecedenceConstraints>
   <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
 <!--Esta sección CDATA contiene la información de diseño del paquete. Esta sección incluye información como, por ejemplo, las coordenadas (x,y), el ancho y el alto.-->
 <!--Si edita manualmente esta sección y comete un error, puede eliminarlo. -->
@@ -2331,11 +2383,63 @@ where [refTable].[store_id] = ?</property>
     design-time-name="Package">
     <LayoutInfo>
       <GraphLayout
-        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph">
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
         <NodeLayout
           Size="176.444444444445,41.7777777777778"
           Id="Package\Tarea Flujo de datos"
-          TopLeft="354.999983248612,171.321418542225" />
+          TopLeft="382.361093068634,317.57140998071" />
+        <NodeLayout
+          Size="176.444444444445,41.7777777777778"
+          Id="Package\Create Table"
+          TopLeft="382.361093068634,227.035700994981" />
+        <NodeLayout
+          Size="176.444444444445,41.7777777777778"
+          Id="Package\Drop Table"
+          TopLeft="382.361093068634,136.499992009253" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción]"
+          TopLeft="470.583315290856,178.277769787031">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.7579312079508"
+              Start="0,0"
+              End="0,41.2579312079508">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.2579312079508" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Restricción 1]"
+          TopLeft="470.583315290856,268.813478772759">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.7579312079508"
+              Start="0,0"
+              End="0,41.2579312079508">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41.2579312079508" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </Package>
@@ -2350,12 +2454,16 @@ where [refTable].[store_id] = ?</property>
           TopLeft="466.874977969565,347.535033209509" />
         <NodeLayout
           Size="174.666666666667,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Guardar FactOrders"
-          TopLeft="112.083328044456,492.865051479002" />
+          Id="Package\Tarea Flujo de datos\Productos"
+          TopLeft="453.400276224444,56.874996670522" />
         <NodeLayout
           Size="174.666666666667,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Ordenes"
           TopLeft="120.654756211425,202.205014940015" />
+        <NodeLayout
+          Size="174.666666666667,41.7777777777778"
+          Id="Package\Tarea Flujo de datos\Guardar FactOrders"
+          TopLeft="112.083328044456,492.865051479002" />
         <NodeLayout
           Size="174.666666666667,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Empleados"
@@ -2368,10 +2476,6 @@ where [refTable].[store_id] = ?</property>
           Size="174.666666666667,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Orden_items"
           TopLeft="115.89285167422,347.535033209509" />
-        <NodeLayout
-          Size="174.666666666667,41.7777777777778"
-          Id="Package\Tarea Flujo de datos\Productos"
-          TopLeft="453.400276224444,56.874996670522" />
         <NodeLayout
           Size="174.666666666667,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Extraer Datos Stage"
@@ -2392,54 +2496,6 @@ where [refTable].[store_id] = ?</property>
           Size="174.666666666667,41.7777777777778"
           Id="Package\Tarea Flujo de datos\Clientes"
           TopLeft="795.654724360194,56.874996670522" />
-        <EdgeLayout
-          Id="Package\Tarea Flujo de datos.Paths[Salida de entradas coincidentes de búsqueda2]"
-          TopLeft="205.607137276156,243.982792717793">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,103.552240491716"
-              Start="0,0"
-              End="0,96.0522404917156">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,96.0522404917156" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-99.8190234375,41.9284639958578,199.638046875,12.1953125"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
-        <EdgeLayout
-          Id="Package\Tarea Flujo de datos.Paths[Salida de entradas coincidentes de búsqueda1]"
-          TopLeft="884.185974303668,98.6527744482998">
-          <EdgeLayout.Curve>
-            <mssgle:Curve
-              StartConnector="{assembly:Null}"
-              EndConnector="0,103.552240491716"
-              Start="0,0"
-              End="0,96.0522404917156">
-              <mssgle:Curve.Segments>
-                <mssgle:SegmentCollection
-                  Capacity="5">
-                  <mssgle:LineSegment
-                    End="0,96.0522404917156" />
-                </mssgle:SegmentCollection>
-              </mssgle:Curve.Segments>
-            </mssgle:Curve>
-          </EdgeLayout.Curve>
-          <EdgeLayout.Labels>
-            <mssgm:EdgeLabel
-              BoundingBox="-99.8190234375,41.9284639958578,199.638046875,12.1953125"
-              RelativePosition="Any" />
-          </EdgeLayout.Labels>
-        </EdgeLayout>
         <EdgeLayout
           Id="Package\Tarea Flujo de datos.Paths[Salida de entradas coincidentes de búsqueda]"
           TopLeft="628.066942891111,77.7638855594109">
@@ -2654,11 +2710,59 @@ where [refTable].[store_id] = ?</property>
               RelativePosition="Any" />
           </EdgeLayout.Labels>
         </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tarea Flujo de datos.Paths[Salida de entradas coincidentes de búsqueda2]"
+          TopLeft="205.607137276156,243.982792717793">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,103.552240491716"
+              Start="0,0"
+              End="0,96.0522404917156">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,96.0522404917156" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-99.8190234375,41.9284639958578,199.638046875,12.1953125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Tarea Flujo de datos.Paths[Salida de entradas coincidentes de búsqueda1]"
+          TopLeft="884.185974303668,98.6527744482998">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,103.552240491716"
+              Start="0,0"
+              End="0,96.0522404917156">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,96.0522404917156" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <mssgm:EdgeLabel
+              BoundingBox="-99.8190234375,41.9284639958578,199.638046875,12.1953125"
+              RelativePosition="Any" />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
       </GraphLayout>
     </LayoutInfo>
   </TaskHost>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Productos">
+    design-time-name="Package\Tarea Flujo de datos\OrderDate">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -2668,53 +2772,7 @@ where [refTable].[store_id] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[production].[DimProducts]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Inventario">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[production].[DimStocks]</Value>
-      </Property>
-      <Property>
-        <Name>TableInfoObjectType</Name>
-        <Value
-          type="q4:string">0</Value>
-      </Property>
-      <Property>
-        <Name>DataSourceViewID</Name>
-      </Property>
-    </Properties>
-  </PipelineComponentMetadata>
-  <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Empleados">
-    <Properties>
-      <Property>
-        <Name>OverwriteParamsSQLProp</Name>
-        <Value
-          type="q2:string">false</Value>
-      </Property>
-      <Property>
-        <Name>UsedTableName</Name>
-        <Value
-          type="q3:string">[sales].[DimStaffs]</Value>
+          type="q3:string"></Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -2750,7 +2808,7 @@ where [refTable].[store_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\OrderDate">
+    design-time-name="Package\Tarea Flujo de datos\Empleados">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -2760,7 +2818,7 @@ where [refTable].[store_id] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string"></Value>
+          type="q3:string">[sales].[DimStaffs]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -2773,7 +2831,7 @@ where [refTable].[store_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\RequireDate">
+    design-time-name="Package\Tarea Flujo de datos\Orden_items">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -2783,7 +2841,7 @@ where [refTable].[store_id] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string"></Value>
+          type="q3:string">[sales].[DimOrder_items]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -2819,15 +2877,25 @@ where [refTable].[store_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Guardar FactOrders">
+    design-time-name="Package\Tarea Flujo de datos\RequireDate">
     <Properties>
       <Property>
-        <Name>DataSourceViewID</Name>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string"></Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
         <Value
-          type="q2:string">Table</Value>
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
       </Property>
     </Properties>
   </PipelineComponentMetadata>
@@ -2843,6 +2911,42 @@ where [refTable].[store_id] = ?</property>
         <Name>UsedTableName</Name>
         <Value
           type="q3:string"></Value>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q4:string">0</Value>
+      </Property>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tarea Flujo de datos\Guardar FactOrders">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+  <PipelineComponentMetadata
+    design-time-name="Package\Tarea Flujo de datos\Productos">
+    <Properties>
+      <Property>
+        <Name>OverwriteParamsSQLProp</Name>
+        <Value
+          type="q2:string">false</Value>
+      </Property>
+      <Property>
+        <Name>UsedTableName</Name>
+        <Value
+          type="q3:string">[production].[DimProducts]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
@@ -2886,7 +2990,7 @@ where [refTable].[store_id] = ?</property>
     </Properties>
   </PipelineComponentMetadata>
   <PipelineComponentMetadata
-    design-time-name="Package\Tarea Flujo de datos\Orden_items">
+    design-time-name="Package\Tarea Flujo de datos\Inventario">
     <Properties>
       <Property>
         <Name>OverwriteParamsSQLProp</Name>
@@ -2896,7 +3000,7 @@ where [refTable].[store_id] = ?</property>
       <Property>
         <Name>UsedTableName</Name>
         <Value
-          type="q3:string">[sales].[DimOrder_items]</Value>
+          type="q3:string">[production].[DimStocks]</Value>
       </Property>
       <Property>
         <Name>TableInfoObjectType</Name>
